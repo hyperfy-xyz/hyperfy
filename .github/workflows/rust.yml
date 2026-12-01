@@ -4,6 +4,7 @@ on:
   push:
     branches: ["main"]
   pull_request:
+    types: [opened, synchronize, reopened]
     branches: ["main"]
 
 permissions:
@@ -15,6 +16,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.11.0
+          cache: npm
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Run JavaScript lint
+        run: npm run lint
+      - name: Run JavaScript tests
+        run: npm test
       - name: Install stable Rust
         run: |
           rustup toolchain install stable --profile minimal --component clippy --component rustfmt
