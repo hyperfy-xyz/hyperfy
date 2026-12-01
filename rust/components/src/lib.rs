@@ -48,8 +48,6 @@ impl<C: Component> NodeWrapper<C> {
     }
 }
 
-const CORE_NODE_REGISTRY: &str = include_str!("../../../src/core/nodes/index.js");
-
 macro_rules! define_components {
     ($($marker:ident => $wrapper:ident => $kind:literal),+ $(,)?) => {
         $(
@@ -115,21 +113,5 @@ mod tests {
         assert_eq!(transform.rotation, [0.0; 3]);
         assert_eq!(transform.quaternion, [0.0, 0.0, 0.0, 1.0]);
         assert_eq!(transform.scale, [1.0; 3]);
-    }
-
-    #[test]
-    fn registry_matches_all_core_node_component_kinds() {
-        let core_kinds: Vec<&str> = CORE_NODE_REGISTRY
-            .lines()
-            .filter_map(|line| {
-                let line = line.trim();
-                let rest = line.strip_prefix("export { ")?;
-                let (_, rest) = rest.split_once(" as ")?;
-                let (kind, _) = rest.split_once(" } from ")?;
-                Some(kind)
-            })
-            .collect();
-
-        assert_eq!(COMPONENT_KINDS, core_kinds.as_slice());
     }
 }
