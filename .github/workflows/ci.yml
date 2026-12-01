@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ci/node-quality-gates
   pull_request:
     branches:
       - main
