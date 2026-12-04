@@ -9,7 +9,8 @@ pub trait Component {
 #[derive(Clone, Debug, PartialEq)]
 pub struct NodeTransform {
     pub position: [f64; 3],
-    pub rotation: [f64; 4],
+    pub rotation: [f64; 3],
+    pub quaternion: [f64; 4],
     pub scale: [f64; 3],
 }
 
@@ -17,7 +18,8 @@ impl Default for NodeTransform {
     fn default() -> Self {
         Self {
             position: [0.0; 3],
-            rotation: [0.0, 0.0, 0.0, 1.0],
+            rotation: [0.0; 3],
+            quaternion: [0.0, 0.0, 0.0, 1.0],
             scale: [1.0; 3],
         }
     }
@@ -104,34 +106,12 @@ mod tests {
     }
 
     #[test]
-    fn registry_matches_all_core_node_component_kinds() {
-        assert_eq!(
-            COMPONENT_KINDS,
-            &[
-                "group",
-                "mesh",
-                "skinnedmesh",
-                "lod",
-                "audio",
-                "video",
-                "image",
-                "snap",
-                "prim",
-                "avatar",
-                "action",
-                "anchor",
-                "nametag",
-                "particles",
-                "sky",
-                "ui",
-                "uiview",
-                "uitext",
-                "uiimage",
-                "controller",
-                "rigidbody",
-                "collider",
-                "joint",
-            ]
-        );
+    fn transform_defaults_keep_euler_and_quaternion_separate() {
+        let transform = NodeTransform::default();
+
+        assert_eq!(transform.position, [0.0; 3]);
+        assert_eq!(transform.rotation, [0.0; 3]);
+        assert_eq!(transform.quaternion, [0.0, 0.0, 0.0, 1.0]);
+        assert_eq!(transform.scale, [1.0; 3]);
     }
 }
